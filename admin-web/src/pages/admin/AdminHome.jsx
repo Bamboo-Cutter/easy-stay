@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "@/auth/AuthContext.jsx";
-import "./dashboard.css";
+import "./Home.css";
 
 export default function HomeAdmin() {
   const navigate = useNavigate();
@@ -17,7 +17,7 @@ export default function HomeAdmin() {
     },
     {
       title: "新增演示酒店",
-      desc: "快速录入一条酒店数据用于联调或演示。",
+      desc: "录入一条酒店数据用于联调或演示。",
       cta: "添加酒店",
       onClick: () => navigate("/hotelAdd"),
     },
@@ -26,7 +26,6 @@ export default function HomeAdmin() {
   const checklist = [
     "确认待审核酒店资料完整（名称、地址、星级、房型）。",
     "下线前核对库存日历，避免误操作影响在售酒店。",
-    "演示环境建议使用测试账号，避免和真实业务数据混用。",
   ];
 
   return (
@@ -36,7 +35,8 @@ export default function HomeAdmin() {
           <p className="eyebrow">ADMIN CONSOLE</p>
           <h2>管理员概览</h2>
           <p className="hero-desc">
-            管理审核流转、酒店状态变更与基础信息录入。当前登录账号：
+            管理审核流转、酒店状态变更与基础信息录入。<br/>
+            当前登录账号：
             <span>{user?.email || "未知账号"}</span>
           </p>
         </div>
@@ -56,7 +56,6 @@ export default function HomeAdmin() {
         <div className="panel-card">
           <div className="panel-head">
             <h3>快捷操作</h3>
-            <span>保持逻辑不变，仅优化入口体验</span>
           </div>
           <div className="quick-action-list">
             {quickActions.map((item) => (
@@ -79,7 +78,6 @@ export default function HomeAdmin() {
         <div className="panel-card">
           <div className="panel-head">
             <h3>审核提醒</h3>
-            <span>演示环境建议</span>
           </div>
           <ul className="todo-list">
             {checklist.map((item) => (

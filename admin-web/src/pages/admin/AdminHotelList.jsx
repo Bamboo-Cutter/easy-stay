@@ -1,4 +1,4 @@
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext, useEffect} from "react";
 import { useNavigate } from "react-router-dom"
 import "../merchant/HotelList.css";
 import { AuthContext } from "@/auth/AuthContext.jsx";
@@ -10,7 +10,6 @@ export default function AdminHotelList() {
   const { user } = useContext(AuthContext);
   const merchantId = user?.sub;
   const [hotels, setHotels] = useState([]);
-  const [loading, setLoading] = useState(true);
   const status_name ={
     PENDING: '待审核',
     REJECTED: '未通过',
@@ -18,14 +17,14 @@ export default function AdminHotelList() {
     OFFLINE: '已下线',
     DRAFT: '草稿',
   }
-
-  
+  const [loading, setLoading] = useState(true);
+ 
   useEffect(() => {
     if (!merchantId) return;
-    const fetchHotels = async () => {
+    const fetchHotels = async (page = 1) => {
       try {
         const token = localStorage.getItem('token'); 
-        const res = await axios.get(`/api/admin/hotels`, {
+        const res = await axios.get(`/api/admin/hotels?page=${page}&limit=20`, {
             //params: { merchant_id: merchantId },
             headers: {
               Authorization: `Bearer ${token}`,
@@ -53,32 +52,6 @@ export default function AdminHotelList() {
     if (Number.isNaN(d.getTime())) return String(date);
     return d.toISOString().slice(0, 10);
   };
-
-  //需要的接口是：PUT /api/hotels/:id/status   body: { status: "PENDING" }
-  // const handleStatusChange = async (id, newStatus) => {
-  //   try {
-  //     const res = await fetch(`api/hotel/${id}/status`, {
-  //       method: "PUT",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({ status: newStatus }),
-  //     });
-
-  //     if (!res.ok) {
-  //       throw new Error("更新失败");
-  //     }
-  //     // 数据库更新成功后，再更新前端状态
-  //     setHotels(prev =>
-  //       prev.map(h =>
-  //         h.id === id ? { ...h, status: newStatus } : h
-  //       )
-  //     );
-  //   } catch (err) {
-  //     console.error(err);
-  //     alert("状态更新失败，请稍后重试");
-  //   }
-  // };
 
   if (loading) return <div className="list-loading">正在加载酒店列表...</div>;
 
@@ -117,7 +90,7 @@ export default function AdminHotelList() {
       ) : (
         <>
       <div className="table-shell">
-        <div className="table-scroll">
+        <div className="table-scroll" >   
           <table className="hotel-table">
             <thead>
               <tr>

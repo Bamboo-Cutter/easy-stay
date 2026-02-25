@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "@/auth/AuthContext.jsx";
-import "../admin/dashboard.css";
+import "../admin/Home.css";
 
 export default function HomeMerchant() {
   const navigate = useNavigate();
@@ -36,7 +36,8 @@ export default function HomeMerchant() {
           <p className="eyebrow">MERCHANT CONSOLE</p>
           <h2>商家工作台</h2>
           <p className="hero-desc">
-            在这里管理酒店资料、提交审核与维护在售状态。当前登录账号：
+            在这里管理酒店资料、提交审核。<br/>
+            当前登录账号：
             <span>{user?.email || "未知账号"}</span>
           </p>
         </div>
@@ -47,7 +48,7 @@ export default function HomeMerchant() {
           </div>
           <div className="hero-badge">
             <span>重点任务</span>
-            <strong>酒店资料 / 提审 / 上下线</strong>
+            <strong>酒店资料 / 提审 / 下线</strong>
           </div>
         </div>
       </section>
@@ -56,7 +57,6 @@ export default function HomeMerchant() {
         <div className="panel-card">
           <div className="panel-head">
             <h3>快捷入口</h3>
-            <span>围绕现有功能做收敛，全部可点击</span>
           </div>
           <div className="quick-action-list">
             {quickActions.map((item) => (

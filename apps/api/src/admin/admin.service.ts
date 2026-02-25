@@ -29,13 +29,38 @@ export class AdminService {
   } as const;
 
   // 查询全部酒店（跨商户）
-  allHotels() {
+   allHotels() {
     return this.prisma.hotels.findMany({
       where: { status: { not: hotel_status.DRAFT } },
       orderBy: { updated_at: 'desc' },
-      include: this.hotelDetailInclude,
+      select: {
+        id: true,
+        name_cn: true,
+        name_en: true,
+        address: true,
+        city: true,
+        star: true,
+        type: true,
+        status: true,
+        open_year: true,
+        created_at: true,
+        updated_at: true,
+        merchant_id: true,
+        // 如果还需要显示评分摘要，可以保留这个小的关联
+        review_summary: true,
+        // 如果需要商户基本信息，可以精简选择
+        merchant: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+          },
+        },
+        // 这里的关键是不写 rooms: true, hotel_images: true 等
+      },
+      // include: this.hotelDetailInclude,
     });
-  }
+  } 
 
   // 管理员创建酒店（默认创建房型的价格日历和库存日历）
   async createHotel(adminId: string, dto: CreateHotelFullDto) {

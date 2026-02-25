@@ -23,6 +23,7 @@ export class AdminController {
   // 查询全部酒店（跨商户）
   @Get('hotels')
   allHotels() {
+    
     return this.admin.allHotels();
   }
 

@@ -37,6 +37,7 @@ export default function MerchantHotelList() {
           },
         });
         setHotels(res.data);
+        // console.log(res.data)
       } catch (err) {
         console.error("获取酒店列表失败:", err);
       } finally {
@@ -88,7 +89,7 @@ export default function MerchantHotelList() {
         <div>
           <h2>我的酒店列表</h2>
           <div className="list-page-subtitle">
-            管理商家名下酒店，查看审核状态并执行上线/下线或提审操作。
+            管理商家名下酒店，查看审核状态并执行提审/下线操作。
           </div>
         </div>
         <div className="list-summary">

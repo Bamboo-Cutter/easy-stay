@@ -32,17 +32,42 @@ export class MerchantService {
     return u;
   }
 
-  // 查询当前商家名下所有酒店（含图片/标签/房型）
+  // 查询当前商家名下所有酒店
   async myHotels(userId: string) {
     return this.prisma.hotels.findMany({
       where: { merchant_id: userId },
       orderBy: { updated_at: 'desc' },
-      include: {
-        hotel_images: { orderBy: { sort: 'asc' } },
-        hotel_tags: true,
-        rooms: true,
-        review_summary: true,
+      select: {
+      id: true,
+      name_cn: true,
+      name_en: true,
+      address: true,
+      city: true,
+      star: true,
+      type: true,
+      status: true,
+      open_year: true,
+      created_at: true,
+      updated_at: true,
+      merchant_id: true,
+      // 如果还需要显示评分摘要，可以保留这个小的关联
+      review_summary: true,
+      // 如果需要商户基本信息，可以精简选择
+      merchant: {
+        select: {
+          id: true,
+          email: true,
+          role: true,
+        },
       },
+      // 这里的关键是不写 rooms: true, hotel_images: true 等
+    },
+      // include: {
+      //   hotel_images: { orderBy: { sort: 'asc' } },
+      //   hotel_tags: true,
+      //   rooms: true,
+      //   review_summary: true,
+      // },
     });
   }
 
