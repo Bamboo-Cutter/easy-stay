@@ -111,7 +111,7 @@ export default function RoomOffersPage() {
             <View className='offer-right'>
               <Text className='offer-price'>¥{Math.round((item.total_price || 0) / 100)}</Text>
               <Button
-                className='book-btn'
+                className={`book-btn ${item.is_bookable ? 'book-btn-active' : 'book-btn-disabled'}`}
                 disabled={!item.is_bookable}
                 onClick={() =>
                   Taro.navigateTo({
